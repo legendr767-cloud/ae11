@@ -1,0 +1,3 @@
+# Progress (type check and build pass; not tested against a live app)
+Done: home, marketplace, listing pages, enquiries, favourites (per browser), quote requests and statuses, contact, about, WhatsApp, admin sign-in, listings, photos, contact settings, add category, sitemap, robots.
+Outstanding: customer accounts and password recovery; seller applications, dashboards and mode switch; priced quotations and PDF; email notifications; admin user management, enquiry replies/status; category edit/delete; featured listings; currency switcher; French; brand/availability filters; similar listings; legal pages; structured data; tests; optional checkout.
