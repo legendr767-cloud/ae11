@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 const fr: Record<string,string> = {
- "Marketplace":"Marché","Favourites":"Favoris","Request a quote":"Demander un devis","About":"À propos","Contact":"Contact","Sign in":"Connexion","Create account":"Créer un compte","My account":"Mon compte",
+ "Marketplace":"Marché","Sell on AE11":"Vendre sur AE11","Favourites":"Favoris","Request a quote":"Demander un devis","About":"À propos","Contact":"Contact","Sign in":"Connexion","Create account":"Créer un compte","My account":"Mon compte",
  "Search equipment":"Rechercher du matériel","Find the right equipment. Connect with the right seller.":"Trouvez le bon équipement. Contactez le bon vendeur.",
  "Computers, office equipment, audio-visual technology and more.":"Ordinateurs, matériel de bureau, audiovisuel et plus encore.","Explore marketplace":"Explorer le marché",
  "Categories":"Catégories","Recently added":"Ajoutés récemment","Brands":"Marques","See all":"Tout voir",

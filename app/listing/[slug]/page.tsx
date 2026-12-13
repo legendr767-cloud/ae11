@@ -27,7 +27,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       : <div className="grid aspect-[4/3] w-full place-items-center rounded-2xl bg-soft text-muted">Photo not available</div>}</div>
     <div><h1 className="text-3xl font-semibold">{l.title}</h1><p className="my-3 text-3xl font-semibold text-brand">{money(l.priceMinor,l.currency)}</p>
       <p className="text-muted">{conditions[l.condition]}, {availability[l.availability].toLowerCase()}{l.location && `, ${l.location}`}</p>
-      <p className="mt-2">Sold by {l.seller.name}{l.brand && `. Brand: ${l.brand}`}</p><a href="#contact" className="btn mt-4">Contact seller</a>
+      <p className="mt-2">Sold by {l.seller.isHouse ? l.seller.name : <a className="text-brand" href={`/seller/${l.seller.slug}`}>{l.seller.name}</a>}{l.brand && `. Brand: ${l.brand}`}</p><a href="#contact" className="btn mt-4">Contact seller</a>
       {wa && <a className="ml-4 text-brand" href={`https://wa.me/${wa}?text=${encodeURIComponent("Enquiry about " + l.title)}`}>Ask on WhatsApp</a>}
       <form action={toggleFavourite.bind(null, l.id, slug)}><button className="mt-3 text-brand">{saved ? "Remove from favourites" : "Save to favourites"}</button></form>
       <p className="mt-6 whitespace-pre-line">{l.description}</p>

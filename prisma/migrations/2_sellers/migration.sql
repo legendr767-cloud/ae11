@@ -1,0 +1,5 @@
+CREATE TYPE "SellerStatus" AS ENUM ('PENDING', 'APPROVED', 'REJECTED', 'SUSPENDED');
+ALTER TABLE "Seller" ADD COLUMN "userId" TEXT, ADD COLUMN "description" TEXT NOT NULL DEFAULT '', ADD COLUMN "phone" TEXT NOT NULL DEFAULT '', ADD COLUMN "status" "SellerStatus" NOT NULL DEFAULT 'PENDING';
+UPDATE "Seller" SET "status" = 'APPROVED' WHERE "isHouse" = true;
+CREATE UNIQUE INDEX "Seller_userId_key" ON "Seller"("userId");
+ALTER TABLE "Seller" ADD CONSTRAINT "Seller_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;

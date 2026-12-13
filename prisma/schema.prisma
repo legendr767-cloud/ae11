@@ -34,6 +34,11 @@ model Seller {
   name     String
   isHouse  Boolean   @default(false)
   approved Boolean   @default(false)
+  userId      String?      @unique
+  user        User?        @relation(fields: [userId], references: [id])
+  description String       @default("")
+  phone       String       @default("")
+  status      SellerStatus @default(PENDING)
   listings Listing[]
 }
 model Category {
@@ -93,6 +98,13 @@ model User {
   isAdmin      Boolean   @default(false)
   failedLogins Int       @default(0)
   lockedUntil  DateTime?
+  seller       Seller?
+}
+enum SellerStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
 }
 enum QuoteStatus {
   NEW

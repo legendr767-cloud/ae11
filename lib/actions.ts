@@ -5,7 +5,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "./db";
-import { requireAdmin, startSession } from "./auth";
+import { startSession } from "./auth";
+import { requireSeller, ownerWhere } from "./seller";
 
 export async function login(f: FormData) {
   const user = await db.user.findUnique({ where: { email: String(f.get("email")).trim().toLowerCase() } });
@@ -37,8 +38,10 @@ async function upload(file: File) {
 }
 
 export async function saveListing(id: string, f: FormData) {
-  await requireAdmin();
-  const fail = (m: string): never => redirect(`/admin/listings/${id}?error=${encodeURIComponent(m)}`);
+  const a = await requireSeller();
+  const base = a.admin ? "/admin/listings" : "/seller/listings";
+  const fail = (m: string): never => redirect(`${base}/${id}?error=${encodeURIComponent(m)}`);
+  if (id !== "new" && !(await db.listing.findFirst({ where: ownerWhere(a, id) }))) redirect("/account");
   const parsed = schema.safeParse(Object.fromEntries(f));
   if (!parsed.success) fail(`Check the field: ${parsed.error.issues[0].path[0]}`);
   const { price, specs, ...d } = parsed.data!;
@@ -55,19 +58,20 @@ export async function saveListing(id: string, f: FormData) {
   const count = id === "new" ? 0 : await db.image.count({ where: { listingId: id } });
   const images = { create: urls.map((url, i) => ({ url: url!, position: count + i })) };
   if (id === "new") {
-    const house = await db.seller.findUniqueOrThrow({ where: { slug: "ae11" } });
     const slug = `${d.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60)}-${randomBytes(3).toString("hex")}`;
-    await db.listing.create({ data: { ...data, slug, sellerId: house.id, images } });
+    await db.listing.create({ data: { ...data, slug, sellerId: a.seller.id, images } });
   } else await db.listing.update({ where: { id }, data: { ...data, images } });
-  redirect("/admin");
+  redirect(a.admin ? "/admin" : "/seller");
 }
 export async function removeImage(imageId: string, listingId: string) {
-  await requireAdmin();
+  const a = await requireSeller();
+  if (!(await db.listing.findFirst({ where: ownerWhere(a, listingId) }))) redirect("/account");
   await db.image.deleteMany({ where: { id: imageId, listingId } });
-  redirect(`/admin/listings/${listingId}`);
+  redirect(`${a.admin ? "/admin/listings" : "/seller/listings"}/${listingId}`);
 }
 export async function removeListing(id: string) {
-  await requireAdmin();
+  const a = await requireSeller();
+  if (!(await db.listing.findFirst({ where: ownerWhere(a, id) }))) redirect("/account");
   await db.listing.update({ where: { id }, data: { deletedAt: new Date(), active: false } });
-  redirect("/admin");
+  redirect(a.admin ? "/admin" : "/seller");
 }

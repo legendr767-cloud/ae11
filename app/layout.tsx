@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ["latin"] });
 export const dynamic = "force-dynamic";
 export const metadata = { title: { default: "AE11: technology and office equipment", template: "%s | AE11" }, description: "Discover computers, office equipment and audio-visual technology through AE11." };
 export default async function Layout({ children }: { children: React.ReactNode }) {
-  const [t, lang, user, cats] = await Promise.all([tr(), getLang(), getUser(), db.category.findMany({ orderBy: { name: "asc" } })]);
+  const [t, lang, user, cats, cfg] = await Promise.all([tr(), getLang(), getUser(), db.category.findMany({ orderBy: { name: "asc" } }), db.platformSettings.findUnique({ where: { id: 1 } })]);
   return <html lang={lang}><body className={`${inter.className} text-ink`}>
     <header className="sticky top-0 z-30 bg-white shadow-sm">
       <div className="bg-ink text-xs text-white"><div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-1.5">
@@ -20,6 +20,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <Link href="/"><img src="/logo.png" alt="AE11 home" className="h-10 w-auto" /></Link>
         <form action="/marketplace" className="order-last w-full sm:order-none sm:w-auto sm:flex-1"><input name="q" aria-label={t("Search equipment")} placeholder={t("Search equipment")} className="field" /></form>
         <Link href="/favourites" className="ml-auto">{t("Favourites")}</Link><Link href="/corporate-procurement">{t("Request a quote")}</Link>
+        {cfg?.isMultiVendorEnabled && <Link href="/sell">{t("Sell on AE11")}</Link>}
         {user ? <Link href="/account" className="font-medium text-brand">{t("My account")}</Link> : <Link href="/login" className="font-medium text-brand">{t("Sign in")}</Link>}
       </nav>
       <div className="border-t border-line"><ul className="mx-auto flex max-w-6xl gap-6 overflow-x-auto whitespace-nowrap px-4 py-2 text-sm">

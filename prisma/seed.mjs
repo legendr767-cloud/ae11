@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
 const db = new PrismaClient();
 await db.platformSettings.upsert({ where:{id:1}, update:{}, create:{id:1} });
-await db.seller.upsert({ where:{slug:"ae11"}, update:{}, create:{slug:"ae11",name:"AE11",isHouse:true,approved:true} });
+await db.seller.upsert({ where:{slug:"ae11"}, update:{}, create:{slug:"ae11",name:"AE11",isHouse:true,approved:true,status:"APPROVED"} });
 for (const [slug,name,description] of [
  ["informatics","Laptops & Informatics","Laptops, desktops and accessories"],
  ["audio-visual","Audio-Visual Equipment","Projectors, displays and sound"],
