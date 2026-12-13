@@ -11,7 +11,7 @@ export default async function Home() {
   const rows = await Promise.all(cats.slice(0, 4).map(async c => ({ c, items: await db.listing.findMany({ where: { ...where, categoryId: c.id }, orderBy: { createdAt: "desc" }, take: 10, include: inc }) })));
   const trust = [["Wide range","Office, IT and audio-visual equipment"],["Direct contact","Message the seller or use WhatsApp"],["Quotes for organisations","Equip an office in bulk"],["Need help?","Call or message us"]];
   return <div className="space-y-14">
-    <section className="rounded-3xl bg-gradient-to-r from-deep to-brand p-8 text-white md:p-14"><h1 className="max-w-xl text-4xl font-semibold tracking-tight md:text-5xl">{t("Find the right equipment. Connect with the right seller.")}</h1>
+    <section className="rounded-3xl bg-gradient-to-r from-deep to-brand p-6 text-white sm:p-8 md:p-14"><h1 className="max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">{t("Find the right equipment. Connect with the right seller.")}</h1>
       <p className="my-5 max-w-lg text-lg text-blue-100">{t("Computers, office equipment, audio-visual technology and more.")}</p>
       <Link href="/marketplace" className="inline-block rounded-lg bg-white px-5 py-3 font-medium text-brand transition hover:bg-soft">{t("Explore marketplace")}</Link></section>
     <ul className="grid gap-4 rounded-2xl border border-line p-5 sm:grid-cols-2 lg:grid-cols-4">{trust.map(([a, b]) => <li key={a}><p className="font-semibold">{t(a)}</p><p className="text-sm text-muted">{t(b)}</p></li>)}</ul>
