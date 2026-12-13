@@ -11,11 +11,10 @@ export async function startSession(userId: string) {
   const v = `${userId}.${Date.now() + 8 * 3600_000}`;
   (await cookies()).set("session", `${v}.${sign(v)}`, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 8 * 3600 });
 }
-export async function requireAdmin() {
+export async function getUser() {
   const [id, exp, mac] = ((await cookies()).get("session")?.value ?? "").split(".");
-  const good = id && exp && mac && Number(exp) > Date.now() &&
-    mac.length === 64 && timingSafeEqual(Buffer.from(mac), Buffer.from(sign(`${id}.${exp}`)));
-  const user = good ? await db.user.findUnique({ where: { id } }) : null;
-  if (!user?.isAdmin) redirect("/login");
-  return user;
+  const good = id && exp && mac && Number(exp) > Date.now() && mac.length === 64 && timingSafeEqual(Buffer.from(mac), Buffer.from(sign(`${id}.${exp}`)));
+  return good ? db.user.findUnique({ where: { id } }) : null;
 }
+export async function requireUser() { const u = await getUser(); if (!u) redirect("/login"); return u; }
+export async function requireAdmin() { const u = await requireUser(); if (!u.isAdmin) redirect("/login"); return u; }

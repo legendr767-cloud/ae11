@@ -17,7 +17,7 @@ export async function login(f: FormData) {
   }
   await db.user.update({ where: { id: user.id }, data: { failedLogins: 0, lockedUntil: null } });
   await startSession(user.id);
-  redirect("/admin");
+  redirect(user.isAdmin ? "/admin" : "/account");
 }
 export async function logout() { (await cookies()).delete("session"); redirect("/login"); }
 

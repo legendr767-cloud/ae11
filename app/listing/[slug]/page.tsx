@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
+import { C } from "@/lib/site";
 import { cookies } from "next/headers";
 import { toggleFavourite } from "@/lib/more-actions";
 import { db, publicWhere, conditions, availability, money } from "@/lib/db";
@@ -9,7 +10,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const l = await db.listing.findFirst({ where: { ...(await publicWhere()), slug }, include: { seller: true, images: { orderBy: { position: "asc" } } } });
   if (!l) notFound();
   const saved = ((await cookies()).get("favs")?.value ?? "").split(",").includes(l.id);
-  const wa = l.seller.isHouse ? (await db.platformSettings.findUnique({ where: { id: 1 } }))?.whatsapp : "";
+  const wa = l.seller.isHouse ? (await db.platformSettings.findUnique({ where: { id: 1 } }))?.whatsapp || C.wa : "";
   async function enquire(form: FormData) {
     "use server";
     const r = schema.safeParse(Object.fromEntries(form));
